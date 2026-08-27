@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Happy Birthday, Monika cutuuu ❤️</title>
+<meta name="description" content="A magical birthday celebration for My babyy" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div id="preloader" aria-hidden="true">
+  <div class="preloader-scene">
+    <div class="glass-sphere">
+      <div class="sphere-inner"></div>
+      <div class="sphere-ring"></div>
+      <div class="sphere-ring ring2"></div>
+    </div>
+    <div class="preloader-hearts" id="preloaderHearts"></div>
+    <p class="preloader-text">Wrapping up something beautiful</p>
+    <div class="preloader-bar-track">
+      <div class="preloader-bar-fill" id="preloaderFill"></div>
+    </div>
+    <div class="preloader-percent" id="preloaderPercent">0%</div>
+  </div>
+</div>
+
+<!-- ============ CURSOR ============ -->
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ============ AMBIENT BACKGROUND (shared across whole page) ============ -->
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true">
+  <span class="aurora-blob b1"></span>
+  <span class="aurora-blob b2"></span>
+  <span class="aurora-blob b3"></span>
+</div>
+<div class="light-rays" aria-hidden="true"></div>
+
+<!-- ============ MUSIC TOGGLE ============ -->
+<button class="music-btn" id="musicBtn" aria-label="Toggle background music" title="Music">
+  <span class="music-icon">
+    <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+  </span>
+</button>
+<audio id="bgAudio" loop preload="none">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<main id="mainContent">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-hearts" aria-hidden="true"></div>
+    <div class="hero-stars" aria-hidden="true"></div>
+
+    <div class="hero-frame-wrap" id="heroFrameWrap">
+      <div class="hero-frame-float">
+        <div class="hero-frame" id="heroFrame">
+          <div class="frame-glow"></div>
+          <div class="frame-border"></div>
+          <img src="monika1.jpg" alt="A cherished photo my girl" class="hero-photo" id="heroPhoto"
+               onerror="this.closest('.hero-frame').classList.add('img-missing')">
+          <div class="frame-reflection"></div>
+          <div class="frame-sparkle s1">✦</div>
+          <div class="frame-sparkle s2">✦</div>
+          <div class="frame-sparkle s3">✧</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-text">
+      <p class="hero-eyebrow">A little universe, made just for you</p>
+      <h1 class="hero-title">
+        <span id="typedTitle"></span><span class="type-cursor">|</span>
+      </h1>
+      <p class="hero-subtitle">Every moment with you is my favorite chapter.</p>
+    </div>
+
+    <button class="scroll-indicator" id="scrollIndicator" aria-label="Scroll to explore">
+      <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+      <span class="scroll-label">scroll to begin</span>
+    </button>
+  </section>
+
+  <!-- ============ LOVE COUNTER ============ -->
+  <section class="section counter-section reveal" id="counter">
+    <p class="section-eyebrow reveal-child">since the day it all began</p>
+    <h2 class="section-title reveal-child">Loving You, One Second at a Time</h2>
+    <div class="counter-grid reveal-child">
+      <div class="counter-card">
+        <span class="counter-num" id="cDays">0</span>
+        <span class="counter-label">Days</span>
+      </div>
+      <div class="counter-card">
+        <span class="counter-num" id="cHours">0</span>
+        <span class="counter-label">Hours</span>
+      </div>
+      <div class="counter-card">
+        <span class="counter-num" id="cMinutes">0</span>
+        <span class="counter-label">Minutes</span>
+      </div>
+      <div class="counter-card">
+        <span class="counter-num" id="cSeconds">0</span>
+        <span class="counter-label">Seconds</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="section gallery-section reveal" id="gallery">
+    <p class="section-eyebrow reveal-child">frames worth forever</p>
+    <h2 class="section-title reveal-child">Moments I Keep Close</h2>
+
+    <div class="gallery-3d reveal-child" id="gallery3d">
+      <button class="gallery-arrow left" id="galLeft" aria-label="Previous photo">‹</button>
+      <div class="gallery-track" id="galleryTrack">
+        <figure class="gallery-item" data-index="0">
+          <img src="monika1.jpg" alt="Monika, photo one" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+          <span class="gallery-reflection"></span>
+        </figure>
+        <figure class="gallery-item" data-index="1">
+          <img src="monika2.jpg" alt="Monika, photo two" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+          <span class="gallery-reflection"></span>
+        </figure>
+        <figure class="gallery-item" data-index="2">
+          <img src="monika3.jpg" alt="Monika, photo three" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+          <span class="gallery-reflection"></span>
+        </figure>
+      </div>
+      <button class="gallery-arrow right" id="galRight" aria-label="Next photo">›</button>
+    </div>
+    <p class="gallery-hint reveal-child">tap a photo to see it up close</p>
+  </section>
+
+  <!-- Fullscreen photo modal -->
+  <div class="photo-modal" id="photoModal" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="modal-close" id="modalClose" aria-label="Close photo">✕</button>
+    <img src="" alt="" id="modalImg">
+  </div>
+
+  <!-- ============ MEMORIES TIMELINE ============ -->
+  <section class="section memories-section reveal" id="memories">
+    <p class="section-eyebrow reveal-child">a story, still being written</p>
+    <h2 class="section-title reveal-child">Little Memories, Big Love</h2>
+
+    <div class="timeline">
+      <div class="timeline-path" aria-hidden="true"></div>
+
+      <article class="timeline-card reveal-child" data-icon="✨">
+        <div class="tl-icon">✨</div>
+        <div class="tl-content">
+          <h3>The First Spark</h3>
+          <p>The moment our paths crossed, everything else quietly faded into the background.</p>
+        </div>
+      </article>
+
+      <article class="timeline-card reveal-child right" data-icon="💌">
+        <div class="tl-icon">💌</div>
+        <div class="tl-content">
+          <h3>Little Conversations</h3>
+          <p>Endless messages, easy laughter, and the growing feeling that you understood me.</p>
+        </div>
+      </article>
+
+      <article class="timeline-card reveal-child" data-icon="🌙">
+        <div class="tl-icon">🌙</div>
+        <div class="tl-content">
+          <h3>Late Night Talks</h3>
+          <p>Hours felt like minutes whenever it was just the two of us and the quiet dark.</p>
+        </div>
+      </article>
+
+      <article class="timeline-card reveal-child right" data-icon="❤️">
+        <div class="tl-icon">❤️</div>
+        <div class="tl-content">
+          <h3>Falling, Softly</h3>
+          <p>Somewhere between the ordinary days, I fell for you completely — and never looked back.</p>
+        </div>
+      </article>
+
+      <article class="timeline-card reveal-child" data-icon="🎂">
+        <div class="tl-icon">🎂</div>
+        <div class="tl-content">
+          <h3>Today</h3>
+          <p>Another year of you — brighter, kinder, and more wonderful than the last.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ SPECIAL LETTER ============ -->
+  <section class="section letter-section reveal" id="letter">
+    <p class="section-eyebrow reveal-child">open when ready</p>
+    <h2 class="section-title reveal-child">A Little Letter For You</h2>
+
+    <div class="letter-wrap reveal-child">
+      <div class="letter" id="letterEl">
+        <div class="letter-seal" id="letterSeal">
+          <span>❤</span>
+        </div>
+        <div class="letter-paper">
+          <p class="letter-greeting">My dearest Mayalu</p>
+          <p>On this beautiful day, I just want to pause and tell you how deeply grateful I am for you. You bring warmth into ordinary moments and light into the quiet ones.</p>
+          <p>Thank you for your laughter, your patience, your softness, and the countless little ways you make my life fuller. I hope this year brings you everything your heart has been quietly hoping for.</p>
+          <p class="letter-signoff">Always timro baaby,<br><span>with all my love</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUOTES ============ -->
+  <section class="quotes-section reveal" id="quotes" aria-live="polite">
+    <blockquote class="quote-text" id="quoteText">Loading...</blockquote>
+  </section>
+
+  <!-- ============ LOVE BUTTON ============ -->
+  <section class="section love-btn-section reveal" id="loveBtnSection">
+    <p class="section-eyebrow reveal-child">one more thing</p>
+    <h2 class="section-title reveal-child">A Little Surprise Is Hiding</h2>
+    <p class="love-btn-hint reveal-child">go on, you know you want to</p>
+    <button class="love-btn reveal-child" id="loveBtn" aria-label="Reveal your surprise">
+      <span>Click Me</span> <span class="heart-icon">❤️</span>
+    </button>
+  </section>
+
+  <!-- Canvas overlays for celebration effects -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="celebration-popup" id="celebrationPopup">
+    <div class="popup-card">
+      <p>A little piece of my heart, just burst for you 💥❤️</p>
+    </div>
+  </div>
+
+  <!-- ============ SURPRISE (hidden until unlocked) ============ -->
+  <section class="section surprise-section reveal" id="surprise">
+    <div class="surprise-balloons" id="surpriseBalloons" aria-hidden="true"></div>
+    <div class="surprise-stars" aria-hidden="true"></div>
+
+    <p class="section-eyebrow reveal-child">surprise, my love</p>
+    <h2 class="section-title big reveal-child">Happy Birthday Baby!</h2>
+    <p class="surprise-text reveal-child">May this year overflow with joy, laughter, and every little thing your heart desires.</p>
+
+    <!-- Cake -->
+    <div class="cake-wrap reveal-child">
+      <p class="cake-hint" id="cakeHint">blow out the candles — click each flame</p>
+      <div class="cake" id="cake">
+        <div class="cake-smoke" id="cakeSmoke"></div>
+        <div class="candle c1"><span class="flame" data-candle="1"></span><span class="stick"></span></div>
+        <div class="candle c2"><span class="flame" data-candle="2"></span><span class="stick"></span></div>
+        <div class="candle c3"><span class="flame" data-candle="3"></span><span class="stick"></span></div>
+        <div class="cake-top"></div>
+        <div class="cake-drip"></div>
+        <div class="cake-layer layer1"></div>
+        <div class="cake-layer layer2"></div>
+        <div class="cake-plate"></div>
+      </div>
+      <p class="cake-wish" id="cakeWish">Make a wish ✨</p>
+    </div>
+  </section>
+
+  <!-- ============ FINAL SCENE ============ -->
+  <section class="final-scene" id="finalScene">
+    <div class="final-sky" aria-hidden="true"></div>
+    <div class="final-fireflies" aria-hidden="true"></div>
+    <div class="final-glow-heart" id="finalHeart" aria-hidden="true">❤</div>
+    <div class="final-message" id="finalMessage">
+      <p>Happy Birthday, Monika ❤️</p>
+      <p>Thank you for making my world brighter every single day.</p>
+      <p>No matter where life takes us, I'll always treasure every smile, every laugh, and every memory we create together.</p>
+      <p>I hope this birthday brings you as much happiness as you've brought into my life.</p>
+      <p>You are truly one of a kind.</p>
+      <p class="final-line-strong">Happy Birthday, My Love.</p>
+      <p class="final-forever">❤️ Forever Yours ❤️</p>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-hearts" aria-hidden="true"></div>
+    <p>Made with <span class="footer-heart">❤</span> for the one and only, Monika</p>
+    <p class="footer-sub">Thank you for being in my life sanu.</p>
+  </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
