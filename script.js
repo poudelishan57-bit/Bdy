@@ -409,6 +409,41 @@
     galleryWrap?.addEventListener('mouseenter', () => clearInterval(autoTimer));
     galleryWrap?.addEventListener('mouseleave', () => { autoTimer = setInterval(next, 4500); });
 
+    // touch swipe support, so the carousel works naturally on phones
+    if (galleryWrap) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let swiped = false;
+
+      galleryWrap.addEventListener('touchstart', (e) => {
+        clearInterval(autoTimer);
+        const t = e.changedTouches[0];
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+        swiped = false;
+      }, { passive: true });
+
+      galleryWrap.addEventListener('touchmove', (e) => {
+        const t = e.changedTouches[0];
+        const dx = t.clientX - touchStartX;
+        const dy = t.clientY - touchStartY;
+        // only claim the gesture as a swipe once horizontal intent is clear,
+        // so vertical page scrolling still works normally
+        if (!swiped && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) {
+          swiped = true;
+        }
+      }, { passive: true });
+
+      galleryWrap.addEventListener('touchend', (e) => {
+        const t = e.changedTouches[0];
+        const dx = t.clientX - touchStartX;
+        if (swiped && Math.abs(dx) > 40) {
+          if (dx < 0) next(); else prev();
+        }
+        autoTimer = setInterval(next, 4500);
+      });
+    }
+
     layout();
   }
 
